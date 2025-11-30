@@ -1,5 +1,5 @@
 export class Task{
-    constructor(id:number, nombre:string, descripcion:string, prioridad:prioridad, estado:estado,fecha_creacion:string, fecha_expiracion:string){
+    constructor(public id:number, public nombre:string, public descripcion:string, public prioridad:prioridad,public  estado:estado, public fecha_creacion:string, public fecha_expiracion:string){
 
     }
 }

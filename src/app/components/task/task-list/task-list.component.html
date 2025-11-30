@@ -1,1 +1,74 @@
-<p>task-list works!</p>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Prioridad</th>
+        <th>Estado</th>
+        <th>Fecha Expiración</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let t of tareas">
+
+        <td>{{ t.nombre }}</td>
+        <td>{{ t.descripcion }}</td>
+
+        <td [ngClass]="{
+              'table-success': t.prioridad === 'Baja',
+              'table-warning': t.prioridad === 'Media',
+              'table-danger': t.prioridad === 'Alta'
+            }">
+
+          {{ t.prioridad }}
+
+          <i class="bi bi-arrow-up-circle-fill mx-1"
+             *ngIf="(t.prioridad === 'Baja' || t.prioridad === 'Media') && t.estado !== 'Completada'"
+             (click)="aumentarPrioridad(t)">
+          </i>
+
+          <i class="bi bi-arrow-down-circle-fill mx-1"
+             *ngIf="(t.prioridad === 'Alta' || t.prioridad === 'Media') && t.estado !== 'Completada'"
+             (click)="disminuirPrioridad(t)">
+          </i>
+
+        </td>
+
+        <!-- ESTADO -->
+        <td [ngClass]="{
+              'table-success': t.estado === 'Completada',
+              'table-warning': t.estado === 'En progreso',
+              'table-danger': t.estado === 'Pendiente'
+            }">
+
+          {{ t.estado }}
+
+          <i class="bi bi-play-fill mx-1"
+             *ngIf="t.estado === 'Pendiente'"
+             (click)="cambiarEstado(t)"></i>
+
+          <i class="bi bi-check-lg mx-1"
+             *ngIf="t.estado === 'En progreso'"
+             (click)="cambiarEstado(t)"></i>
+
+          <i class="bi bi-arrow-return-right mx-1"
+             *ngIf="t.estado === 'Completada'"
+             (click)="cambiarEstado(t)"></i>
+        </td>
+
+        <td>{{ t.fecha_expiracion }}</td>
+
+        <td>
+          <i class="bi bi-pencil-square mx-2"></i>
+          <i class="bi bi-trash mx-2"></i>
+        </td>
+
+      </tr>
+
+    </tbody>
+  </table>
+</div>
