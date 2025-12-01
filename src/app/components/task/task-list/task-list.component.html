@@ -13,7 +13,7 @@
 
     <tbody>
 
-      <tr *ngFor="let t of tareas">
+      <tr *ngFor="let t of tareasMostradas">
 
         <td>{{ t.nombre }}</td>
         <td>{{ t.descripcion }}</td>
@@ -26,19 +26,14 @@
 
           {{ t.prioridad }}
 
-          <i class="bi bi-arrow-up-circle-fill mx-1"
-             *ngIf="(t.prioridad === 'Baja' || t.prioridad === 'Media') && t.estado !== 'Completada'"
-             (click)="aumentarPrioridad(t)">
+          <i class="bi bi-arrow-up-circle-fill mx-1" *ngIf="(t.prioridad === 'Baja' || t.prioridad === 'Media') && t.estado !== 'Completada'">
           </i>
 
-          <i class="bi bi-arrow-down-circle-fill mx-1"
-             *ngIf="(t.prioridad === 'Alta' || t.prioridad === 'Media') && t.estado !== 'Completada'"
-             (click)="disminuirPrioridad(t)">
+          <i class="bi bi-arrow-down-circle-fill mx-1" *ngIf="(t.prioridad === 'Alta' || t.prioridad === 'Media') && t.estado !== 'Completada'">
           </i>
 
         </td>
 
-        <!-- ESTADO -->
         <td [ngClass]="{
               'table-success': t.estado === 'Completada',
               'table-warning': t.estado === 'En progreso',
@@ -47,17 +42,11 @@
 
           {{ t.estado }}
 
-          <i class="bi bi-play-fill mx-1"
-             *ngIf="t.estado === 'Pendiente'"
-             (click)="cambiarEstado(t)"></i>
+          <i class="bi bi-play-fill mx-1" *ngIf="t.estado === 'Pendiente'"></i>
 
-          <i class="bi bi-check-lg mx-1"
-             *ngIf="t.estado === 'En progreso'"
-             (click)="cambiarEstado(t)"></i>
+          <i class="bi bi-check-lg mx-1" *ngIf="t.estado === 'En progreso'"></i>
 
-          <i class="bi bi-arrow-return-right mx-1"
-             *ngIf="t.estado === 'Completada'"
-             (click)="cambiarEstado(t)"></i>
+          <i class="bi bi-arrow-return-right mx-1" *ngIf="t.estado === 'Completada'"></i>
         </td>
 
         <td>{{ t.fecha_expiracion }}</td>
@@ -68,7 +57,7 @@
         </td>
 
       </tr>
-
     </tbody>
   </table>
+  <input placeholder="Indique un textazo" (keyup)="filtrar($event)" >
 </div>
