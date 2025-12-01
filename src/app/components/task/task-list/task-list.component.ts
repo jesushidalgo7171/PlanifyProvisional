@@ -19,6 +19,33 @@ export class TaskListComponent {
   tareas:Task[]=[this.Tarea, this.Tarea2, this.Tarea3, this.Tarea4]
   tareasMostradas = [...this.tareas];
 
+  aumentarPrioridad(t:Task){
+    if (t.prioridad==prioridad.baja){
+      t.prioridad=prioridad.media;
+    } else if (t.prioridad==prioridad.media) {
+      t.prioridad=prioridad.alta
+    }
+  }
+
+  disminuirPrioridad(t:Task) {
+    if (t.prioridad === prioridad.alta)
+      t.prioridad = prioridad.media;
+
+    else if (t.prioridad === prioridad.media)
+      t.prioridad = prioridad.baja;
+  }
+
+  cambiarEstado(t: Task) {
+    if (t.estado === estado.pendiente)
+      t.estado = estado.en_progreso;
+
+    else if (t.estado === estado.en_progreso)
+      t.estado = estado.completada;
+
+    else if (t.estado === estado.completada)
+      t.estado = estado.pendiente;
+  }
+
   filtrar(event:Event) {
     const input = event.target as HTMLInputElement; 
     const texto = input.value.toLowerCase();

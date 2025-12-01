@@ -18,35 +18,27 @@
         <td>{{ t.nombre }}</td>
         <td>{{ t.descripcion }}</td>
 
-        <td [ngClass]="{
-              'table-success': t.prioridad === 'Baja',
-              'table-warning': t.prioridad === 'Media',
-              'table-danger': t.prioridad === 'Alta'
-            }">
+        <td [ngClass]="{'table-success': t.prioridad === 'Baja','table-warning': t.prioridad === 'Media','table-danger': t.prioridad === 'Alta'}">
 
           {{ t.prioridad }}
 
-          <i class="bi bi-arrow-up-circle-fill mx-1" *ngIf="(t.prioridad === 'Baja' || t.prioridad === 'Media') && t.estado !== 'Completada'">
+          <i class="bi bi-arrow-up-circle-fill mx-1" *ngIf="(t.prioridad === 'Baja' || t.prioridad === 'Media') && t.estado !== 'Completada'" (click)="aumentarPrioridad(t)">
           </i>
 
-          <i class="bi bi-arrow-down-circle-fill mx-1" *ngIf="(t.prioridad === 'Alta' || t.prioridad === 'Media') && t.estado !== 'Completada'">
+          <i class="bi bi-arrow-down-circle-fill mx-1" *ngIf="(t.prioridad === 'Alta' || t.prioridad === 'Media') && t.estado !== 'Completada'" (click)="disminuirPrioridad(t)">
           </i>
 
         </td>
 
-        <td [ngClass]="{
-              'table-success': t.estado === 'Completada',
-              'table-warning': t.estado === 'En progreso',
-              'table-danger': t.estado === 'Pendiente'
-            }">
+        <td [ngClass]="{ 'table-success': t.estado === 'Completada', 'table-warning': t.estado === 'En progreso', 'table-danger': t.estado === 'Pendiente'}">
 
           {{ t.estado }}
 
-          <i class="bi bi-play-fill mx-1" *ngIf="t.estado === 'Pendiente'"></i>
+          <i class="bi bi-play-fill mx-1" *ngIf="t.estado === 'Pendiente'" (click)="cambiarEstado(t)"></i>
 
-          <i class="bi bi-check-lg mx-1" *ngIf="t.estado === 'En progreso'"></i>
+          <i class="bi bi-check-lg mx-1" *ngIf="t.estado === 'En progreso'" (click)="cambiarEstado(t)"></i>
 
-          <i class="bi bi-arrow-return-right mx-1" *ngIf="t.estado === 'Completada'"></i>
+          <i class="bi bi-arrow-return-right mx-1" *ngIf="t.estado === 'Completada'" (click)="cambiarEstado(t)"></i>
         </td>
 
         <td>{{ t.fecha_expiracion }}</td>
