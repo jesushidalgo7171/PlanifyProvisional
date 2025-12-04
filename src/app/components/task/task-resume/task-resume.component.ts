@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { Task } from '../../../models/task.model';
 
 @Component({
   selector: 'app-task-resume',
@@ -7,5 +8,6 @@ import { Component } from '@angular/core';
   styleUrl: './task-resume.component.css'
 })
 export class TaskResumeComponent {
-
+  @Input()
+  tarea:Task|undefined
 }

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { estado, prioridad, Task } from '../../../models/task.model';
 import { CommonModule } from '@angular/common';  
+import { FormsModule } from '@angular/forms';
+import { TaskResumeComponent } from '../task-resume/task-resume.component';
 
 @Component({
   selector: 'app-task-list',
-  imports: [
-    CommonModule
-  ],
+  imports: [CommonModule,FormsModule, TaskResumeComponent],
   templateUrl: './task-list.component.html',
   styleUrl: './task-list.component.css'
 })
@@ -18,6 +18,11 @@ export class TaskListComponent {
   
   tareas:Task[]=[this.Tarea, this.Tarea2, this.Tarea3, this.Tarea4]
   tareasMostradas = [...this.tareas];
+
+  valorInput=""
+  url=""
+
+
 
   aumentarPrioridad(t:Task){
     if (t.prioridad==prioridad.baja){
@@ -59,4 +64,11 @@ export class TaskListComponent {
       t.nombre.toLowerCase().includes(texto)
     );
   }
+
+  generarUrl(){
+    let nrandom= Math.floor(Math.random()*10000)+1;
+    this.url = `https://picsum.photos/200/300?random=numero_aleatorio${nrandom}` 
+  
+  }
+
 }

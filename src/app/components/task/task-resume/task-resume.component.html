@@ -1,1 +1,8 @@
-<p>task-resume works!</p>
+<div class="col" *ngif="tarea!=undefined">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{tarea.nombre}}</h5>
+        <p class="card-text">{{tarea.descripcion}}</p>
+      </div>
+    </div>
+</div>

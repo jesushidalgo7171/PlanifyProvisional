@@ -51,5 +51,16 @@
       </tr>
     </tbody>
   </table>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <ng-container *ngfor="let tarea of tareas">
+      <app-task-resume [tarea]="tarea"></app-task-resume>
+    </ng-container>
+  </div>
+
+  <input type="text" [(ngModel)]="valorInput" placeholder="texto 2">
   <input placeholder="Indique un textazo" (keyup)="filtrar($event)" >
+  <h1 [textContent]="valorInput"></h1>
+  <input type="text" [(ngModel)]='url' placeholder="url">
+  <img [src]="'https://picsum.photos/200/300?random='+url" alt="">
 </div>
