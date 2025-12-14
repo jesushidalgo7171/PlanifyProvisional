@@ -7,8 +7,6 @@
   <div class="card-body">
 
     <p>{{ task.descripcion }}</p>
-
-    <!-- PRIORIDAD -->
     <p
       [ngClass]="{
         'text-success': task.prioridad === prioridad.baja,
@@ -31,8 +29,6 @@
         (click)="onBajarPrioridad()">
       </i>
     </p>
-
-    <!-- ESTADO -->
     <p
       [ngClass]="{
         'text-success': task.estado === estado.completada,

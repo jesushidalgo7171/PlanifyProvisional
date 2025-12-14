@@ -9,7 +9,6 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { TaskListComponent } from './components/task/task-list/task-list.component';
 import { TaskFormComponent } from './components/task/task-form/task-form.component';
 
-// 👉 componentes hijos del dashboard
 import { ProfileComponent } from './components/dashboard/profile/profile.component';
 import { StatsComponent } from './components/dashboard/stats/stats.component';
 

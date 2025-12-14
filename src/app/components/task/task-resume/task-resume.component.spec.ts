@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TaskResumeComponent } from './task-resume.component';
+import { TaskresumeComponent } from './task-resume.component';
 
 describe('TaskResumeComponent', () => {
-  let component: TaskResumeComponent;
-  let fixture: ComponentFixture<TaskResumeComponent>;
+  let component: TaskresumeComponent;
+  let fixture: ComponentFixture<TaskresumeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TaskResumeComponent]
+      imports: [TaskresumeComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TaskResumeComponent);
+    fixture = TestBed.createComponent(TaskresumeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
