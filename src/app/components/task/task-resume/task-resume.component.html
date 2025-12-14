@@ -1,1 +1,77 @@
-<p>task-resume works!</p>
+<div class="card h-100 text-center">
+
+  <div class="card-header bg-dark text-white">
+    {{ task.nombre }}
+  </div>
+
+  <div class="card-body">
+
+    <p>{{ task.descripcion }}</p>
+
+    <!-- PRIORIDAD -->
+    <p
+      [ngClass]="{
+        'text-success': task.prioridad === prioridad.baja,
+        'text-warning': task.prioridad === prioridad.media,
+        'text-danger': task.prioridad === prioridad.alta
+      }">
+      Prioridad: {{ task.prioridad }}
+
+      <i
+        class="bi bi-arrow-up-circle-fill mx-1"
+        *ngIf="(task.prioridad === prioridad.baja || task.prioridad === prioridad.media)
+               && task.estado !== estado.completada"
+        (click)="onSubirPrioridad()">
+      </i>
+
+      <i
+        class="bi bi-arrow-down-circle-fill mx-1"
+        *ngIf="(task.prioridad === prioridad.alta || task.prioridad === prioridad.media)
+               && task.estado !== estado.completada"
+        (click)="onBajarPrioridad()">
+      </i>
+    </p>
+
+    <!-- ESTADO -->
+    <p
+      [ngClass]="{
+        'text-success': task.estado === estado.completada,
+        'text-warning': task.estado === estado.en_progreso,
+        'text-danger': task.estado === estado.pendiente
+      }">
+      Estado: {{ task.estado }}
+
+      <i
+        class="bi bi-play-fill mx-1"
+        *ngIf="task.estado === estado.pendiente"
+        (click)="onCambiarEstado()">
+      </i>
+
+      <i
+        class="bi bi-check-lg mx-1"
+        *ngIf="task.estado === estado.en_progreso"
+        (click)="onCambiarEstado()">
+      </i>
+
+      <i
+        class="bi bi-arrow-return-right mx-1"
+        *ngIf="task.estado === estado.completada"
+        (click)="onCambiarEstado()">
+      </i>
+    </p>
+
+    <p>
+      Expira: {{ task.fecha_expiracion }}
+    </p>
+
+  </div>
+
+  <div class="card-footer">
+    <i class="bi bi-pencil-square mx-2"></i>
+    <i
+      class="bi bi-trash mx-2 text-danger"
+      (click)="onBorrar()">
+    </i>
+  </div>
+
+</div>
