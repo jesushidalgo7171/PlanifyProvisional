@@ -34,5 +34,6 @@ export const routes: Routes = [
   { path: 'new', component: TaskFormComponent },
   { path: 'edit/:id', component: TaskFormComponent },
 
-  { path: '**', redirectTo: 'home' }
+  { path: '**', redirectTo: 'home' },
+  { path: '', redirectTo: 'profile', pathMatch: 'full' }
 ];
