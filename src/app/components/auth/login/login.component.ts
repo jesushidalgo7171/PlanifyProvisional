@@ -4,31 +4,31 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-  
+
   formLogin = {
-    email:'',
-    password:''
-  }
+    email: '',
+    password: ''
+  };
 
-  errores=false
+  errores = false;
 
-  constructor(private routerService:Router){
+  constructor(private router: Router) {}
 
-  }
-
-  onSubmit(){
-    if(this.formLogin.email=='jhg@gmail.com' && this.formLogin.password=='123'){
-      this.routerService.navigate('[/home]')
+  onSubmit() {
+    if (
+      this.formLogin.email === 'jhg@gmail.com' &&
+      this.formLogin.password === '123'
+    ) {
+      this.errores = false;
+      this.router.navigate(['/tasks']);
     } else {
-      this.errores=true
+      this.errores = true;
     }
-    console.log(this.formLogin.email)
-    console.log(this.formLogin.password)
   }
-
 }
