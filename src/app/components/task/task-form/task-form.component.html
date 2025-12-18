@@ -1,1 +1,44 @@
-<p>task-form works!</p>
+<form [formGroup]="taskForm" class="form-group col-md-12">
+  <div class="form-row">
+    <div class="mt-3 mb-3 form-group">
+      <label for="inputEmail4">Nombre</label>
+      <input [ngClass]="{'is-valid': this.taskForm.get('nombre')?.valid,'is-invalid': this.taskForm.get('nombre')?.invalid}" formControlName="nombre" type="email" class="form-control" id="inputNombreTarea" placeholder="Nombre de la tarea">
+  <div class="invalid-feedback">
+    <small *ngIf='this.taskForm.get(nombre)?.errors?.['required']'> Te faltan caracteres mostro</small>
+ </div>
+    </div>
+  </div>
+  <div class="mb-3 form-row">
+    <label for="inputAddress">Descripcion</label>
+    <input formControlName="descripcion" type="text" class="form-control" id="inputDescripcion" placeholder="Descripcion de la tarea">
+  </div>
+  <div class="row">
+      <div class="mb-3 col-md-6">
+        <label for="inputPrioridad">Prioridad</label>
+        <select formControlName="prioridad" id="inputPrioridad" class="form-control">
+          <option selected>Selecciona</option>
+          <option>Alta</option>
+          <option>Media</option>
+          <option>Baja</option>
+        </select>
+      </div>
+      <div class="mb-3 col-md-6">
+        <label for="inputEstado">Estado</label>
+        <select formControlName="estado" id="inputEstado" class="form-control">
+          <option selected>Selecciona</option>
+          <option>Completada</option>
+          <option>En Progreso</option>
+          <option>Pendiente</option>
+        </select>
+      </div>
+</div>
+<div class="mb-3 form-group col-md-12">
+    <label for="inputFechaExp">Fecha Expiracion</label>
+    <input formControlName="fechaexp" type="datetime-local" class="form-control" placeholder="FechaExpiracion">
+</div>
+<br>
+<div class="row">
+    <button type="submit" class="btn btn-primary col-md-2" [disabled]="taskForm.invalid">Añadir tarea</button>
+    <button type="submit" class="btn btn-secondary col-md-2 end">Borrar</button>
+</div>
+</form>
