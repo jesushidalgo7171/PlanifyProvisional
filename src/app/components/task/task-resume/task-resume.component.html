@@ -63,7 +63,8 @@
   </div>
 
   <div class="card-footer">
-    <i class="bi bi-pencil-square mx-2"></i>
+    <a class="btn btn-sm btn-warning" [routerLink]="['/edit', task.id]">Editar</a>
+
     <i
       class="bi bi-trash mx-2 text-danger"
       (click)="onBorrar()">

@@ -1,44 +1,63 @@
-<form [formGroup]="taskForm" class="form-group col-md-12">
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
   <div class="form-row">
-    <div class="mt-3 mb-3 form-group">
-      <label for="inputEmail4">Nombre</label>
-      <input [ngClass]="{'is-valid': this.taskForm.get('nombre')?.valid,'is-invalid': this.taskForm.get('nombre')?.invalid}" formControlName="nombre" type="email" class="form-control" id="inputNombreTarea" placeholder="Nombre de la tarea">
-  <div class="invalid-feedback">
-    <small *ngIf='this.taskForm.get(nombre)?.errors?.['required']'> Te faltan caracteres mostro</small>
- </div>
+    <div class="form-group col-md-12">
+      <label for="nombreTarea">Nombre</label>
+      <input type="text" class="form-control" id="nombreTarea" formControlName="nombre" placeholder="Ej. Estudiar Angular" [ngClass]="{'is-valid': taskForm.get('nombre')?.valid && taskForm.get('nombre')?.touched, 'is-invalid': taskForm.get('nombre')?.invalid && taskForm.get('nombre')?.touched}" />
+      <div *ngIf="taskForm.get('nombre')?.invalid && taskForm.get('nombre')?.touched" class="invalid-feedback">
+        <div *ngIf="taskForm.get('nombre')?.errors?.['required']">El nombre es obligatorio.</div>
+        <div *ngIf="taskForm.get('nombre')?.errors?.['maxlength']">Máximo 50 caracteres.</div>
+      </div>
+    </div>
+
+    <div class="form-group col-md-12">
+      <label for="descTarea">Descripción</label>
+      <textarea class="form-control" id="descTarea" formControlName="descripcion" rows="3" placeholder="Describe la tarea" [ngClass]="{'is-valid': taskForm.get('descripcion')?.valid && taskForm.get('descripcion')?.touched, 'is-invalid': taskForm.get('descripcion')?.invalid && taskForm.get('descripcion')?.touched}"></textarea>
+      <div *ngIf="taskForm.get('descripcion')?.invalid && taskForm.get('descripcion')?.touched" class="invalid-feedback">
+        <div *ngIf="taskForm.get('descripcion')?.errors?.['required']">La descripción es obligatoria.</div>
+        <div *ngIf="taskForm.get('descripcion')?.errors?.['maxlength']">Máximo 250 caracteres.</div>
+      </div>
     </div>
   </div>
-  <div class="mb-3 form-row">
-    <label for="inputAddress">Descripcion</label>
-    <input formControlName="descripcion" type="text" class="form-control" id="inputDescripcion" placeholder="Descripcion de la tarea">
+
+  <div class="form-group col-md-12">
+    <label for="fechaTarea">Fecha límite</label>
+    <input type="datetime-local" class="form-control" id="fechaTarea" formControlName="fecha" [ngClass]="{'is-valid': taskForm.get('fecha')?.valid && taskForm.get('fecha')?.touched, 'is-invalid': taskForm.get('fecha')?.invalid && taskForm.get('fecha')?.touched}" />
+    <div *ngIf="taskForm.get('fecha')?.invalid && taskForm.get('fecha')?.touched" class="invalid-feedback">
+      <div *ngIf="taskForm.get('fecha')?.errors?.['required']">La fecha es obligatoria.</div>
+      <div *ngIf="taskForm.get('fecha')?.errors?.['fechaNoValida']">La fecha debe ser posterior a hoy.</div>
+    </div>
   </div>
-  <div class="row">
-      <div class="mb-3 col-md-6">
-        <label for="inputPrioridad">Prioridad</label>
-        <select formControlName="prioridad" id="inputPrioridad" class="form-control">
-          <option selected>Selecciona</option>
-          <option>Alta</option>
-          <option>Media</option>
-          <option>Baja</option>
-        </select>
+
+  <div class="row g-3 mb-3">
+    <div class="form-group col-md-6">
+      <label for="estadoTarea">Estado</label>
+      <select id="estadoTarea" class="form-control" formControlName="estado" [ngClass]="{'is-valid': taskForm.get('estado')?.valid && taskForm.get('estado')?.touched, 'is-invalid': taskForm.get('estado')?.invalid && taskForm.get('estado')?.touched}">
+        <option value=""></option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En Progreso">En progreso</option>
+        <option value="Completada">Completada</option>
+      </select>
+      <div *ngIf="taskForm.get('estado')?.invalid && taskForm.get('estado')?.touched" class="invalid-feedback">
+        <div *ngIf="taskForm.get('estado')?.errors?.['required']">El estado es obligatorio.</div>
+        <div *ngIf="taskForm.get('estado')?.errors?.['valorInvalido']">Estado no válido.</div>
       </div>
-      <div class="mb-3 col-md-6">
-        <label for="inputEstado">Estado</label>
-        <select formControlName="estado" id="inputEstado" class="form-control">
-          <option selected>Selecciona</option>
-          <option>Completada</option>
-          <option>En Progreso</option>
-          <option>Pendiente</option>
-        </select>
+    </div>
+
+    <div class="form-group col-md-6">
+      <label for="prioridadTarea">Prioridad</label>
+      <select id="prioridadTarea" class="form-control" formControlName="prioridad" [ngClass]="{'is-valid': taskForm.get('prioridad')?.valid && taskForm.get('prioridad')?.touched, 'is-invalid': taskForm.get('prioridad')?.invalid && taskForm.get('prioridad')?.touched}">
+        <option value=""></option>
+        <option value="Alta">Alta</option>
+        <option value="Media">Media</option>
+        <option value="Baja">Baja</option>
+      </select>
+      <div *ngIf="taskForm.get('prioridad')?.invalid && taskForm.get('prioridad')?.touched" class="invalid-feedback">
+        <div *ngIf="taskForm.get('prioridad')?.errors?.['required']">La prioridad es obligatoria.</div>
+        <div *ngIf="taskForm.get('prioridad')?.errors?.['valorInvalido']">Prioridad no válida.</div>
       </div>
-</div>
-<div class="mb-3 form-group col-md-12">
-    <label for="inputFechaExp">Fecha Expiracion</label>
-    <input formControlName="fechaexp" type="datetime-local" class="form-control" placeholder="FechaExpiracion">
-</div>
-<br>
-<div class="row">
-    <button type="submit" class="btn btn-primary col-md-2" [disabled]="taskForm.invalid">Añadir tarea</button>
-    <button type="submit" class="btn btn-secondary col-md-2 end">Borrar</button>
-</div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" style="margin-right: 20px;" [disabled]="taskForm.invalid">Guardar</button>
+  <button routerLink="/tasks" class="btn btn-secondary">Cancelar</button>
 </form>

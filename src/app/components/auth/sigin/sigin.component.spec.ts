@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SiginComponent } from './sigin.component';
+import { SinginComponent } from './sigin.component';
 
 describe('SiginComponent', () => {
-  let component: SiginComponent;
-  let fixture: ComponentFixture<SiginComponent>;
+  let component: SinginComponent;
+  let fixture: ComponentFixture<SinginComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SiginComponent]
+      imports: [SinginComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SiginComponent);
+    fixture = TestBed.createComponent(SinginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

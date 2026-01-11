@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 
 import { LoginComponent } from './components/auth/login/login.component';
-import { SiginComponent } from './components/auth/sigin/sigin.component';
+import { SinginComponent } from './components/auth/sigin/sigin.component';
 
 import { HomeComponent } from './components/home/home.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 
 import { TaskListComponent } from './components/task/task-list/task-list.component';
-import { TaskFormComponent } from './components/task/task-form/task-form.component';
+import { TaskformComponent } from './components/task/task-form/task-form.component';
 
 import { ProfileComponent } from './components/dashboard/profile/profile.component';
 import { StatsComponent } from './components/dashboard/stats/stats.component';
@@ -16,7 +16,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 
   { path: 'login', component: LoginComponent },
-  { path: 'singin', component: SiginComponent },
+  { path: 'singin', component: SinginComponent },
 
   { path: 'home', component: HomeComponent },
 
@@ -31,8 +31,8 @@ export const routes: Routes = [
   },
 
   { path: 'tasks', component: TaskListComponent },
-  { path: 'new', component: TaskFormComponent },
-  { path: 'edit/:id', component: TaskFormComponent },
+  { path: 'new', component: TaskformComponent },
+  { path: 'edit/:id', component: TaskformComponent },
 
   { path: '**', redirectTo: 'home' }
 ];

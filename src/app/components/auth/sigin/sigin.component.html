@@ -1,1 +1,63 @@
-<p>sigin works!</p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-center mb-3">Create a Planify Account</h3>
+                    <form [formGroup]="registerForm">
+                        <div class="mb-2 mt-2">
+                            <input class="form-control" formControlName="username" placeholder="Username"
+                                [ngClass]="{'is-valid': this.registerForm.get('username')?.valid && this.registerForm.get('username')?.touched,'is-invalid':this.registerForm.get('username')?.invalid && this.registerForm.get('username')?.touched }" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="registerForm.get('username')?.errors?.['required']"> Please enter a username.</small>
+                            </div>
+                        </div>
+                        <div class="row mt-2 g-2">
+                            <div class="col-12 col-md-6 mb-2">
+                                <input class="form-control" formControlName="firstName" placeholder="First Name"
+                                    [ngClass]="{'is-valid': this.registerForm.get('firstName')?.valid && this.registerForm.get('firstName')?.touched,'is-invalid':this.registerForm.get('firstName')?.invalid && this.registerForm.get('firstName')?.touched }" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="registerForm.get('firstName')?.errors?.['required']"> Please enter a first name</small>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-2">
+                                <input class="form-control" formControlName="lastName" placeholder="Last Name"
+                                    [ngClass]="{'is-valid': this.registerForm.get('lastName')?.valid && this.registerForm.get('lastName')?.touched,'is-invalid':this.registerForm.get('lastName')?.invalid && this.registerForm.get('lastName')?.touched }" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="registerForm.get('lastName')?.errors?.['required']"> Please enter a last name</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-2 mt-2">
+                            <input class="form-control" formControlName="email" placeholder="Email"
+                                [ngClass]="{'is-valid': this.registerForm.get('email')?.valid && this.registerForm.get('email')?.touched,'is-invalid':this.registerForm.get('email')?.invalid && this.registerForm.get('email')?.touched }" />
+                            <div class="invalid-feedback">
+                                <small *ngIf="registerForm.get('email')?.errors?.['required']"> Please enter a valid email.</small>
+                            </div>
+                        </div>
+                        <div class="row mt-2 g-2">
+                            <div class="col-12 col-md-6 mb-3">
+                                <input class="form-control" formControlName="password" type="password"
+                                    placeholder="Password"
+                                    [ngClass]="{'is-valid': this.registerForm.get('password')?.valid && this.registerForm.get('password')?.touched,'is-invalid':this.registerForm.get('password')?.invalid && this.registerForm.get('password')?.touched }" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="registerForm.get('password')?.errors?.['required']"> Please enter a password.</small>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <input class="form-control" formControlName="confirmPassword" type="password"
+                                    placeholder="Confirm Password"
+                                    [ngClass]="{'is-valid': this.registerForm.get('confirmPassword')?.valid && this.registerForm.get('confirmPassword')?.touched,'is-invalid':this.registerForm.get('confirmPassword')?.invalid && this.registerForm.get('confirmPassword')?.touched }" />
+                                <div class="invalid-feedback">
+                                    <small *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Please confirm your password</small>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-success w-100" type="submit" [disabled]="registerForm.invalid">Sign
+                            In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
