@@ -56,4 +56,14 @@ export class TaskService {
       t.nombre.toLowerCase().includes(texto)
     );
   }
+
+    editarTarea(task: Task) {
+    console.log('Editando tarea:', task.nombre);
+  }
+    borrarTarea(task: Task) {
+    this.tareas = this.tareas.filter(t => t !== task);
+  }
+
+
+
 }

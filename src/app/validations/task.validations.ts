@@ -1,6 +1,5 @@
 import { AbstractControl, ValidationErrors } from "@angular/forms";
 
-// Valores permitidos
 const PRIORIDADES_VALIDAS = ['Alta', 'Media', 'Baja'];
 const ESTADOS_VALIDOS = ['Completada', 'En Progreso', 'Pendiente'];
 
@@ -10,7 +9,6 @@ export function fechaExpiracionValidator(control: AbstractControl): ValidationEr
 
   const fechaIngresada = new Date(valor);
   const ahora = new Date();
-  // Resetear horas para comparar solo fecha
   ahora.setHours(0, 0, 0, 0);
   const fechaSinHora = new Date(fechaIngresada);
   fechaSinHora.setHours(0, 0, 0, 0);
